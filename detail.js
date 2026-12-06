@@ -26,10 +26,40 @@ async function loadDetail() {
       ${poster}
       <div class="info">
         <h1>${escapeHTML(movie.title)}</h1>
+
       </div>`;
     // TODO 필수 4: 목록에 없던 정보 2개 이상을 여기에(장르, 상영시간 등). 응답 data의 genres, runtime, tagline 등을 씁니다
+    let genres = "정보 없음";
+    if (data.genres && data.genres.length > 0) {
+      genres = data.genres.map(g => g.name).join(", ");
+    }
+
+    let runtime = "정보 없음";
+    if (data.runtime > 0) {
+      runtime = data.runtime + "분";
+    }
+
+    let rating = "평점 없음";
+    if (movie.rating > 0) {
+      rating = movie.rating.toFixed(1);
+    }
+
+    const releaseDate = movie.date || "개봉일 미정";
+    const overview = movie.overview || "줄거리 정보가 없습니다.";
+
+    detail.innerHTML = `
+      ${poster}
+      <div class="info">
+        <h1>${escapeHTML(movie.title)}</h1>
+        <p class="meta">${escapeHTML(releaseDate)}, ${rating}</p>
+        <p class="meta">장르: ${escapeHTML(genres)}</p>
+        <p class="meta">상영시간: ${escapeHTML(runtime)}</p>
+        <p>${escapeHTML(overview)}</p>
+      </div>`;
   } catch (err) {
     setState(detail, "error", "영화 정보를 불러오지 못했습니다(" + err.message + ")");
   }
 }
 loadDetail();
+
+

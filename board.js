@@ -78,13 +78,13 @@ function renderCards(list) {
 
 
 function sortBy(list, key, desc) {
-    const copy = [...list];
-    copy.sort((a, b) => {
-        if (typeof a[key] === "string") return a[key].localeCompare(b[key]);
-        return a[key] - b[key];
-    });
-    if (desc) copy.reverse();
-    return copy;
+  const copy = [...list];
+  copy.sort((a, b) => {
+    if (typeof a[key] === "string") return a[key].localeCompare(b[key]);
+    return a[key] - b[key];
+  });
+  if (desc) copy.reverse();
+  return copy;
 }
 
 
@@ -100,6 +100,23 @@ function refresh() {
 
 
 document.getElementById("sort").addEventListener("change", refresh);
+
+
+// loadSearch : 검색어 ⇒ search/movie로 다시 불러와 movies를 바꿈(필수 2)
+async function loadSearch(keyword) {
+  const board = document.getElementById("board");
+  setState(board, "loading", "검색 결과를 불러오는 중입니다.");
+  try {
+    const data = await fetchJSON(tmdbUrl("search/movie", { query: keyword }));
+    setState(board, "done", "");
+    movies = data.results.map(toMovie);
+    refresh();
+  } catch (err) {
+    setState(board, "error", "검색 결과를 불러오지 못했습니다(" + err.message + ")");
+
+  }
+
+}
 // TODO 필수 2: 검색창에서 Enter를 치면 tmdbUrl("search/movie", { query: 검색어 })로 다시 불러와 그리기
 // TODO 필수 3: #2의 sortBy와 #3의 getView로 정렬 2가지 이상(검색 결과에도 적용)
 // TODO 필수 5: #3의 찜(보드 클릭 리스너 하나)을 loadLiked, saveLiked와 영화 id로 옮기고 찜 모두 지우기 버튼
@@ -111,3 +128,75 @@ document.getElementById("sort").addEventListener("change", refresh);
    4. 상세: <dialog> 대신 detail.html?id=영화번호로 이동(카드 안의 링크나 location.href).
       openDetail의 그리기 코드는 detail.js로 가져와 movie/{id} 응답으로 채웁니다.
    #3 renderCards의 평점 배지를 그대로 쓰면 평점 0이 "0"으로 보이니 위 카드처럼 "평점 없음"으로 바꿉니다. */
+
+
+// 검색창 Enter(필수 2) : 검색어로 다시 부르기(비우면 상영 중 목록)
+document.getElementById("q").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const keyword = e.target.value.trim();
+  if (keyword === "") {
+    loadNowPlaying();
+  } else {
+    loadSearch(keyword);
+
+  }
+});
+
+
+
+// 보드 하나에만 등록 : ♥이면 찜 토글, 아니면 상세로(이벤트 위임)
+document.querySelector(".board").addEventListener("click", (e) => {
+const card = e.target.closest(".card");
+if (!card) return;
+const id = Number(card.getAttribute("data-id")); // 바꿀 곳 3
+if (e.target.closest(".like")) {
+const i = liked.indexOf(id);
+if (i === -1) {
+liked.push(id);
+} else {
+liked.splice(i, 1);
+
+
+}
+
+saveLiked(liked);       // 바꿀 곳 2
+refresh();
+return;
+
+
+}
+location.href = "detail.html?id=" + id;         // 바꿀 곳 4
+});
+
+
+// 찜 모두 지우기(필수 5) : 찜 배열을 비우고 저장한 뒤 다시 그리기
+document.getElementById("clearLiked").addEventListener("click", () => {
+liked.splice(0, liked.length);
+saveLiked(liked);
+refresh();
+});
+
+
+
+// 보드 하나에만 등록 : ♥이면 찜 토글, 아니면 상세로(이벤트 위임)
+document.querySelector(".board").addEventListener("click", (e) => {
+const card = e.target.closest(".card");
+if (!card) return;
+const id = Number(card.getAttribute("data-id"));          // 바꿀 곳 3
+if (e.target.closest(".like")) {
+const i = liked.indexOf(id);
+if (i === -1) {
+liked.push(id);
+} else {
+liked.splice(i, 1);
+}
+saveLiked(liked);           // 바꿀 곳 2
+refresh();
+return;
+}
+
+
+
+
+location.href = "detail.html?id=" + id;       // 바꿀 곳 4
+});
