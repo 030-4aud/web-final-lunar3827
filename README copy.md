@@ -1,9 +1,9 @@
 # 사이트 이름
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (무엇을, 누구에게)
-- 만든 사람 : 이름(GitHub 아이디)
-- 사이트 주소 : https://내아이디.github.io/web-final/
-- 저장소 주소 : https://github.com/내아이디/web-final
+- 한 줄 소개 : 친구와 함께 감상할 영화를 소개하는 사이트
+- 만든 사람 : 배찬희(Lunar3827)
+- 사이트 주소 : https://Lunar3827.github.io/web-final/
+- 저장소 주소 : https://github.com/Lunar3827/web-final
 - Velog 글 : https://velog.io/@내아이디/...
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
@@ -13,14 +13,14 @@
 | 보드 | index.html, board.js, board.css | |
 | 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | |
 | 상세 | detail.html, detail.js, detail.css | |
-| 플러스원 | pages/내아이디/ | |
+| 플러스원 | pages/Lunar3827/ | |
 
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
 |---|---|---|---|---|
 | TMDB | | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
 | KOBIS | 영화진흥위원회 | | KOBIS_KEY | 박스오피스 |
-| (플러스원 API) | | | | 플러스원 |
+| Goodle Books | Google |  | BOOK_KEY | 플러스원 |
 
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
